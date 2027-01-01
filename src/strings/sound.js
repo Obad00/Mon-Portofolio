@@ -63,6 +63,16 @@ function bufferFor(step) {
 
 const isRunning = () => context?.state === 'running'
 
+const notify = () => {
+  for (const listener of listeners) listener()
+}
+
+function markHeard() {
+  if (greeted) return
+  greeted = true
+  notify()
+}
+
 function connectOutput() {
   // A new output also drops what was still ringing on the previous one.
   output?.disconnect()
@@ -121,7 +131,7 @@ export function play(position, volume = 0.5) {
   answered = null
   if (repeated) return
   if (isRunning()) {
-    greeted = true
+    markHeard()
     schedule(step, volume, 0)
     return
   }
@@ -141,7 +151,7 @@ function playChord() {
 
 // Lets the hero pluck the strings of the chord.
 function announceChord() {
-  greeted = true
+  markHeard()
   for (const [i, step] of CHORD.entries()) {
     for (const listener of greetListeners) listener(1 - step / (STEPS - 1), i * CHORD_GAP * 1000)
   }
@@ -150,7 +160,7 @@ function announceChord() {
 function onStateChange() {
   if (!isRunning()) return
   if (pendingChord) announceChord()
-  if (pending.length > 0) greeted = true
+  if (pending.length > 0) markHeard()
   pending = []
   pendingChord = false
 }
@@ -161,7 +171,8 @@ function unlock() {
   if (!isRunning()) context.resume().catch(() => {})
 }
 
-export const isEnabled = () => enabled
+// 'waiting': wanted, but the browser keeps it blocked until the first gesture.
+export const getStatus = () => (!enabled ? 'off' : greeted ? 'on' : 'waiting')
 
 // True while the next click only serves to start the sound.
 export const isWaiting = () => enabled && !greeted && !attempted
@@ -186,14 +197,12 @@ export function toggle() {
   } catch {
     // Private browsing: the choice only lasts for this visit.
   }
-  for (const listener of listeners) listener()
+  notify()
   if (!enabled) {
     cancelIdle(idle)
     dropPending()
-    if (context) {
-      connectOutput()
-      context.suspend()
-    }
+    // Silent, but still running: turning the sound back on is then immediate.
+    if (context) connectOutput()
     return
   }
   unlock()

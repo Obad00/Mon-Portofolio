@@ -4,8 +4,14 @@
 .nav a:hover{color:var(--gold)}
 .sound{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}
 .sound i{display:block;width:26px;height:3px;border-radius:9px;background:var(--string);transition:height .3s,background .3s}
-.sound[aria-pressed=true] i{height:13px;background:var(--gold)}
+/* En attente du premier geste : la corde est dorée mais encore fine. */
+.sound.waiting i{background:var(--gold)}
+.sound.on i{height:13px;background:var(--gold)}
+.sound .short{display:none}
 @media(max-width:760px){
   .nav .wide{display:none}
   .nav a,.sound{font-size:15px}
+  /* Plus de place pour le texte long : il reste lu par les lecteurs d'écran. */
+  .sound .long{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .sound .short{display:inline}
 }
