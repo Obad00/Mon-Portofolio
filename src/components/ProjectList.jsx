@@ -81,6 +81,7 @@ function Project({ project, index, open, hidden, withMotif, onToggle, onShow }) 
           type="button"
           aria-expanded={open}
           aria-controls={panelId}
+          data-note={positionOf(index)}
           onPointerEnter={(event) => event.pointerType === 'mouse' && vibrate()}
           onClick={() => {
             onShow(project)

@@ -17,6 +17,7 @@ function today() {
 const START = Math.floor(Math.min(...experience.map((job) => job.span[0])))
 const END = Math.max(today(), START + 1)
 const ratio = (year) => (Math.min(END, Math.max(START, year)) - START) / (END - START)
+const positionOf = (index) => index / Math.max(1, experience.length - 1)
 const percent = (value) => `${(value * 100).toFixed(2)}%`
 
 // Keeps the years that fit: no overlap, and nothing past the right edge.
@@ -77,7 +78,7 @@ export default function Timeline() {
 
   function goTo(index) {
     const box = listRef.current.children[index].getBoundingClientRect()
-    play(index / Math.max(1, experience.length - 1), 0.4)
+    play(positionOf(index), 0.4)
     window.scrollTo({
       top: box.top + window.scrollY - window.innerHeight * 0.5 + Math.min(box.height / 2, window.innerHeight * 0.2),
       behavior: scrollBehavior(),
@@ -101,6 +102,7 @@ export default function Timeline() {
               type="button"
               className={i === current ? 'on' : undefined}
               aria-label={`${job.role}, ${job.org}`}
+              data-note={positionOf(i)}
               onClick={() => goTo(i)}
             >
               <span>{job.org.split(' · ')[0]}</span>

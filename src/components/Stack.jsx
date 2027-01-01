@@ -28,6 +28,7 @@ export default function Stack() {
                   key={tech}
                   className={i === active ? 'on' : undefined}
                   style={{ '--h': `${height}px` }}
+                  data-note={i / (total - 1)}
                   onPointerEnter={() => {
                     setActive(i)
                     play(i / (total - 1), 0.3)

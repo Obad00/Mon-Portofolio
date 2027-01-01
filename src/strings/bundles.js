@@ -121,15 +121,21 @@ export function createBundles(canvas, { items, trades, onProject }) {
     request()
   }
 
-  const onPointerMove = (event) => {
+  const projectAt = (event) => {
     const box = canvas.getBoundingClientRect()
     const overNames = event.clientX - box.left < box.width * 0.3
     const index = Math.floor(((event.clientY - box.top) / box.height) * items.length)
-    setProject(overNames ? Math.min(items.length - 1, Math.max(0, index)) : -1)
+    return overNames ? Math.min(items.length - 1, Math.max(0, index)) : -1
+  }
+  const onPointerMove = (event) => setProject(projectAt(event))
+  const onPointerDown = (event) => {
+    hovered = -1
+    setProject(projectAt(event))
   }
   const onPointerLeave = () => setProject(-1)
 
   canvas.addEventListener('pointermove', onPointerMove)
+  canvas.addEventListener('pointerdown', onPointerDown)
   canvas.addEventListener('pointerleave', onPointerLeave)
   const resize = new ResizeObserver(measure)
   resize.observe(canvas)
@@ -157,6 +163,7 @@ export function createBundles(canvas, { items, trades, onProject }) {
       sight.disconnect()
       window.removeEventListener('scroll', onScroll)
       canvas.removeEventListener('pointermove', onPointerMove)
+      canvas.removeEventListener('pointerdown', onPointerDown)
       canvas.removeEventListener('pointerleave', onPointerLeave)
     },
   }

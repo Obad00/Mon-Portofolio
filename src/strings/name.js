@@ -16,6 +16,9 @@ const WORDS = ['ADAMA', 'DABO']
 
 const widthOf = (text) => [...text].reduce((sum, letter) => sum + LETTERS[letter][0] + SPACING, -SPACING)
 
+// ADAMA sits on the left margin, DABO on the right one.
+const startOf = (w, width, gutter, scale) => (w === 0 ? gutter : width - gutter - widthOf(WORDS[w]) * scale)
+
 // The first word takes the extra string when the count is odd.
 const split = (count) => [Math.ceil(count / 2), Math.floor(count / 2)]
 
@@ -32,7 +35,7 @@ export function nameLayout(width, height, count) {
     Array.from({ length: rowsPerWord[w] }, (_, line) => {
       const level = ((line + 0.5) / rowsPerWord[w]) * 100
       const segments = []
-      let left = gutter
+      let left = startOf(w, width, gutter, scale)
       for (const letter of text) {
         const [letterWidth, d] = LETTERS[letter]
         const path = new Path2D(d)
@@ -80,14 +83,15 @@ export function createName(canvas, { count, onActive, onOpen }) {
     },
   })
 
-  // Noted before the click starts the sound: that first click must not open a project.
+  // Capture phase, before the string plays and starts the sound: that first click
+  // must not open a project.
   const onPointerDown = () => {
     onlyStartsSound = isWaiting()
   }
   const onClick = (event) => {
     if (event.pointerType === 'mouse' && !onlyStartsSound && active >= 0) onOpen(active)
   }
-  canvas.addEventListener('pointerdown', onPointerDown)
+  canvas.addEventListener('pointerdown', onPointerDown, { capture: true })
   canvas.addEventListener('click', onClick)
 
   const stopGreeting = onGreet((position, delay) => {
@@ -121,7 +125,7 @@ export function createName(canvas, { count, onActive, onOpen }) {
   return () => {
     stopHints()
     stopGreeting()
-    canvas.removeEventListener('pointerdown', onPointerDown)
+    canvas.removeEventListener('pointerdown', onPointerDown, { capture: true })
     canvas.removeEventListener('click', onClick)
     strings.destroy()
   }
