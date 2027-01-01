@@ -1,5 +1,6 @@
 // Renders the share image and the PNG icons from scripts/og.html and
-// scripts/icon.html, with the site's own fonts.
+// scripts/icon.html (which shows public/favicon.svg), with the site's own font and
+// string drawing: run it again when a project is added.
 //
 //   npm install --no-save playwright-core   (uses the Chrome installed on the machine)
 //   node scripts/generate-assets.mjs
@@ -10,7 +11,13 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-core'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.woff2': 'font/woff2' }
+const types = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css',
+  '.js': 'text/javascript',
+  '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
+}
 
 const server = createServer(async (req, res) => {
   try {
@@ -35,6 +42,7 @@ try {
   for (const shot of shots) {
     const page = await browser.newPage({ viewport: { width: shot.width, height: shot.height } })
     await page.goto(`${origin}/scripts/${shot.page}`)
+    if (shot.page === 'og.html') await page.waitForSelector('body[data-ready]')
     await page.evaluate(() => document.fonts.ready)
     await page.screenshot({ path: join(root, shot.out) })
     await page.close()

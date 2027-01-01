@@ -19,7 +19,7 @@ const widthOf = (text) => [...text].reduce((sum, letter) => sum + LETTERS[letter
 // The first word takes the extra string when the count is odd.
 const split = (count) => [Math.ceil(count / 2), Math.floor(count / 2)]
 
-function nameLayout(width, height, count) {
+export function nameLayout(width, height, count) {
   const gutter = Math.max(18, window.innerWidth * 0.04)
   const rowsPerWord = split(count)
   const scale = Math.min((width - 2 * gutter) / widthOf(WORDS[0]), (height / 330) * 1.25)

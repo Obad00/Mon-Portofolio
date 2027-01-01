@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#08090C"/>
-  <text x="31" y="43" text-anchor="middle" font-family="'Arial Narrow', 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="31" letter-spacing="-1.5" fill="#EEEAE2">AD<tspan fill="#6A7BFF">.</tspan></text>
+  <rect width="64" height="64" fill="#031633"/>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#3A5585" stroke-width="1.5" d="M0 13H64M0 22.5H64M0 32H64M0 41.5H64M0 51H64"/>
+    <path stroke="#fff" stroke-width="6.4" d="M28 13H36M24 22.5H40M20.5 32H24M40 32H43.5M12 51H18M46 51H52"/>
+    <path stroke="#E7BD43" stroke-width="6.4" d="M16.5 41.5H47.5"/>
+  </g>
 </svg>
