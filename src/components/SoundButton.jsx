@@ -1,6 +1,9 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { getStatus, startSound, subscribe, toggle } from '../strings/sound.js'
 
+// What a press will do, for screen readers.
+const LABELS = { waiting: 'Activer le son', on: 'Couper le son', off: 'Remettre le son' }
+
 export default function SoundButton() {
   const status = useSyncExternalStore(subscribe, getStatus)
   const pressed = useRef(false)
@@ -22,7 +25,7 @@ export default function SoundButton() {
     <button
       className={`sound ${status}`}
       type="button"
-      aria-pressed={status === 'on'}
+      aria-label={LABELS[status]}
       onPointerDown={onPointerDown}
       onClick={onClick}
       data-sound-toggle
@@ -31,7 +34,7 @@ export default function SoundButton() {
       {status === 'waiting' ? (
         <>
           <span className="long">Activer le son</span>
-          <span className="short" aria-hidden="true">Son</span>
+          <span className="short">Son</span>
         </>
       ) : (
         'Son'

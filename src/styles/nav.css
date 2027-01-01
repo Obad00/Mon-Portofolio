@@ -11,7 +11,7 @@
 @media(max-width:760px){
   .nav .wide{display:none}
   .nav a,.sound{font-size:15px}
-  /* Plus de place pour le texte long : il reste lu par les lecteurs d'écran. */
-  .sound .long{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  /* Pas de place pour le texte long : l'aria-label du bouton le donne. */
+  .sound .long{display:none}
   .sound .short{display:inline}
 }
