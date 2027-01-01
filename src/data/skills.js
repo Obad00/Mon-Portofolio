@@ -10,6 +10,3 @@ export const skills = [
  ['Automatisation & CMS',['n8n','Airtable','Gmail API','WordPress','Thèmes et plugins WordPress']],
  ['Langages & fondamentaux',['C','C++','Programmation orientée objet','Algorithmique','Structures de données','Merise']]
 ];
-
-// Bandeau défilant sous le héros.
-export const marquee = ['Laravel','Vue.js','Flutter','React','TypeScript','Node.js','Spring Boot','Angular','Tailwind','PostgreSQL','MySQL','Docker','n8n','NFC','Stripe','Figma'];
