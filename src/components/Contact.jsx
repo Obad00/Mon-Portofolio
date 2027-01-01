@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import { useMagnetic } from '../hooks/useMagnetic.js'
-import { ARROW_OUT } from '../utils/format.js'
+import { contact } from '../data/contact.js'
+import { projects } from '../data/projects.js'
+import { word } from '../strings/word.js'
+import SectionEdge from './SectionEdge.jsx'
+import StringCanvas from './StringCanvas.jsx'
 
-const EMAIL = 'adamafalloudabo@gmail.com'
-const PHONES = ['+221 77 142 52 49', '+221 78 794 44 90']
 const COPY_LABEL = "Copier l'adresse"
+const drawWord = word('ENSEMBLE')
 
 export default function Contact() {
-  const addrRef = useRef(null)
+  const addressRef = useRef(null)
   const [label, setLabel] = useState(COPY_LABEL)
-  const magnetic = useMagnetic()
 
   useEffect(() => {
     if (label === COPY_LABEL) return
@@ -19,44 +20,30 @@ export default function Contact() {
 
   async function copyEmail() {
     try {
-      await navigator.clipboard.writeText(EMAIL)
+      await navigator.clipboard.writeText(contact.email)
       setLabel('Adresse copiée')
     } catch {
       // No clipboard access: select the address so it can be copied by hand.
-      const range = document.createRange()
-      range.selectNodeContents(addrRef.current)
-      const selection = window.getSelection()
-      selection.removeAllRanges()
-      selection.addRange(range)
+      window.getSelection().selectAllChildren(addressRef.current)
       setLabel('Adresse sélectionnée')
     }
   }
 
   return (
-    <section className="contact" id="contact">
-      <span className="mono">Un projet, une idée, une question</span>
-      <h2 className="big rv">Travaillons<br /><em className="s">ensemble.</em></h2>
-      <div className="mail">
-        <a className="addr" href={`mailto:${EMAIL}`} ref={addrRef}>{EMAIL}</a>
-        <button className="copy" type="button" onClick={copyEmail} aria-live="polite" {...magnetic}>
-          {label}
-        </button>
-      </div>
-      <div className="cgrid">
-        <div>
-          <span className="mono">Téléphone</span>
-          {PHONES.map((phone) => (
-            <a key={phone} href={`tel:${phone.replaceAll(' ', '')}`}>{phone}</a>
-          ))}
-        </div>
-        <div>
-          <span className="mono">GitHub</span>
-          <a href="https://github.com/Obad00" target="_blank" rel="noopener">github.com/Obad00 {ARROW_OUT}</a>
-        </div>
-        <div>
-          <span className="mono">Basé à</span>
-          <span>Dakar, Sénégal · GMT</span>
-        </div>
+    <section id="contact">
+      <SectionEdge />
+      <h2>
+        Un projet, une idée, une question ? Travaillons<span className="hidden"> ensemble</span>
+        <StringCanvas count={projects.length} draw={drawWord} />
+      </h2>
+      <a className="email" href={`mailto:${contact.email}`} ref={addressRef}>{contact.email}</a>
+      <div className="details">
+        <button type="button" onClick={copyEmail} aria-live="polite">{label}</button>
+        {contact.phones.map((phone) => (
+          <a key={phone} href={`tel:${phone.replaceAll(' ', '')}`}>{phone}</a>
+        ))}
+        <a className="link" href={contact.github} target="_blank" rel="noopener">{contact.github.replace('https://', '')}</a>
+        <span>{contact.status}</span>
       </div>
     </section>
   )

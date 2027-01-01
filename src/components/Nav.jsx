@@ -1,29 +1,25 @@
+import SoundButton from './SoundButton.jsx'
+
+// wide: 1 = hidden on small screens, where the page is scrolled through instead.
 const LINKS = [
-  ['#projets', 'Projets'],
-  ['#experience', 'Expérience'],
-  ['#parcours', 'Parcours'],
-  ['#stack', 'Stack'],
-  ['#apropos', 'À propos'],
-  ['#contact', 'Contact'],
+  ['#projets', 'Projets', 0],
+  ['#metiers', 'Métiers', 1],
+  ['#experience', 'Expérience', 0],
+  ['#parcours', 'Parcours', 1],
+  ['#stack', 'Stack', 1],
+  ['#apropos', 'À propos', 1],
+  ['#contact', 'Contact', 0],
 ]
 
 export default function Nav() {
   return (
     <nav className="nav" aria-label="Navigation principale">
-      <a className="logo" href="#top" aria-label="Adama Dabo, retour en haut de page">
-        AD<span>.</span>
-      </a>
-      <ul>
-        {LINKS.map(([href, label]) => (
-          <li key={href}>
-            <a href={href}>{label}</a>
-          </li>
+      <div>
+        {LINKS.map(([href, label, wide]) => (
+          <a key={href} href={href} className={wide ? 'wide' : undefined}>{label}</a>
         ))}
-      </ul>
-      <span className="mono status">
-        <span className="dot" aria-hidden="true" />
-        Disponible
-      </span>
+      </div>
+      <SoundButton />
     </nav>
   )
 }

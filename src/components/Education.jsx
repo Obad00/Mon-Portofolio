@@ -1,41 +1,29 @@
 import { education } from '../data/education.js'
-import { pad } from '../utils/format.js'
+import { word } from '../strings/word.js'
+import SectionEdge from './SectionEdge.jsx'
+import StringCanvas from './StringCanvas.jsx'
+
+const steps = education.map((item) => ({
+  ...item,
+  draw: word(item.mark || item.t.slice(0, 3).toUpperCase(), { align: 'left', margin: 0.07 }),
+}))
 
 export default function Education() {
   return (
     <section id="parcours">
-      <div className="sec-head">
-        <h2 className="rv">Parcours<em className="s"> &amp; diplômes</em></h2>
-        <span className="count">({pad(education.length)})</span>
-      </div>
-
-      <div className="tl">
-        <span className="fill" aria-hidden="true" />
-        <ol className="tl-list">
-          {education.map((item) => (
-            <li key={item.t} className={item.dip ? 'dip' : undefined}>
-              <div className="ty">
-                {item.ty.map((type, i) => (
-                  <span key={type} className={i === 0 && item.dip ? 'g' : undefined}>{type}</span>
-                ))}
-              </div>
-              <div>
-                <h3>{item.t}</h3>
-                <div className="sch">{item.s}</div>
-              </div>
-              <span className="dt">{item.d}</span>
-              <p>{item.p}</p>
-              {item.sk.length > 0 && (
-                <div className="sk">
-                  {item.sk.map((skill) => (
-                    <span key={skill}>{skill}</span>
-                  ))}
-                </div>
-              )}
-            </li>
-          ))}
-        </ol>
-      </div>
+      <SectionEdge />
+      <h2>Parcours et diplômes.</h2>
+      <ol className="education">
+        {steps.map((item) => (
+          <li key={item.t}>
+            <StringCanvas count={11} draw={item.draw} />
+            <h3>{item.t}</h3>
+            <div className="school">{item.s}<br />{item.d}</div>
+            <p>{item.ty.join(', ')}. {item.p}</p>
+            {item.sk.length > 0 && <p>{item.sk.join(', ')}</p>}
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }

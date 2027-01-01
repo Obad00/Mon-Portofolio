@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { contact } from '../data/contact.js'
 
 const dakarTime = () =>
   new Date().toLocaleTimeString('fr-FR', { timeZone: 'Africa/Dakar', hour: '2-digit', minute: '2-digit' })
@@ -14,9 +15,10 @@ export default function Footer() {
   }, [])
 
   return (
-    <footer className="wrap">
-      <span className="mono">© {YEAR} Adama Dabo</span>
-      <span className="mono">Dakar · {time}</span>
+    <footer>
+      <span>© {YEAR} Adama Dabo</span>
+      <span>{contact.place}</span>
+      <span>Dakar, {time}</span>
     </footer>
   )
 }

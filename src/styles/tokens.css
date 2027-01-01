@@ -1,15 +1,22 @@
-/* Palette, polices et easing : la seule source de vérité du design. */
+/* Couleurs, police et easing : la seule source de vérité du design.
+   Une seule règle graphique : un trait fin, qui s'épaissit là où il se passe quelque chose. */
+@font-face{
+  font-family:Figtree; font-style:normal; font-weight:300 900; font-display:swap;
+  src:url('../assets/fonts/figtree-latin.woff2') format('woff2');
+}
 :root{
-  --ink:#08090C; --ink-2:#101219; --ink-3:#171A23; --line:#252A36;
-  --ivory:#EEEAE2; --soft:#C9C6C0; --muted:#8E93A1;
-  --cobalt:#6A7BFF; --cobalt-2:#3C4FE0; --amber:#F2B544; --green:#3DDC84;
+  --night:#031633; --paper:#ffffff; --gold:#E7BD43;
 
-  --display:"Bricolage Grotesque Variable", "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
-  --serif:"Instrument Serif", Georgia, serif;
-  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  /* Selon le fond de la section : voir .light dans base.css. */
+  --ground:var(--night);   /* fond */
+  --stroke:#ffffff;        /* texte et traits épais */
+  --string:#3A5585;        /* corde au repos */
+  --soft:#AEBBD0;          /* texte secondaire */
 
+  --sans:Figtree, system-ui, sans-serif;
   --ease:cubic-bezier(.2,.7,.1,1);
-  --gutter:clamp(16px,4vw,56px);
+  --gutter:max(18px,4vw);
+  --nav:62px;
 
   color-scheme:dark;
 }
