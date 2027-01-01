@@ -11,7 +11,7 @@ const LINKS = [
   ['#contact', 'Contact', 0],
 ]
 
-export default function Nav() {
+export default function Nav({ inviting }) {
   return (
     <nav className="nav" aria-label="Navigation principale">
       <div>
@@ -19,7 +19,7 @@ export default function Nav() {
           <a key={href} href={href} className={wide ? 'wide' : undefined}>{label}</a>
         ))}
       </div>
-      <SoundButton />
+      <SoundButton inviting={inviting} />
     </nav>
   )
 }

@@ -32,6 +32,9 @@ let pending = []
 let pendingChord = false
 // True while the browser is dispatching a pointerdown or a keydown.
 let inGesture = false
+// True from the first press or key: before it, only a browser that allows sound
+// on this site lets the context run.
+let gestured = false
 // Note already played by the first press, so that its click does not repeat it.
 let answered = null
 let idle = 0
@@ -159,6 +162,7 @@ function announceChord() {
 
 function onStateChange() {
   if (!isRunning()) return
+  if (!gestured) markHeard()
   if (pendingChord) announceChord()
   if (pending.length > 0) markHeard()
   pending = []
@@ -216,6 +220,7 @@ const isToggle = (event) => Boolean(event.target.closest?.('[data-sound-toggle]'
 export function startSound() {
   // Capture phase: runs before the string under the pointer asks for its note.
   const onGestureStart = (event) => {
+    gestured = true
     if (!enabled || isToggle(event) || event.repeat) return
     inGesture = true
     if (isRunning()) return
@@ -244,6 +249,7 @@ export function startSound() {
   // Safari on iPhone and touch screens in general only unlock when the finger
   // lifts: the note scheduled on pointerdown then starts.
   const onFallback = (event) => {
+    gestured = true
     if (!enabled || isToggle(event) || isRunning()) return
     unlock()
     // A screen reader can click without any pointerdown or keydown before.

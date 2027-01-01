@@ -4,7 +4,7 @@ import { getStatus, startSound, subscribe, toggle } from '../strings/sound.js'
 // What a press will do, for screen readers.
 const LABELS = { waiting: 'Activer le son', on: 'Couper le son', off: 'Remettre le son' }
 
-export default function SoundButton() {
+export default function SoundButton({ inviting }) {
   const status = useSyncExternalStore(subscribe, getStatus)
   const pressed = useRef(false)
   useEffect(() => startSound(), [])
@@ -23,7 +23,7 @@ export default function SoundButton() {
 
   return (
     <button
-      className={`sound ${status}`}
+      className={`sound ${status}${inviting ? ' inviting' : ''}`}
       type="button"
       aria-label={LABELS[status]}
       onPointerDown={onPointerDown}

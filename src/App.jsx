@@ -9,6 +9,7 @@ import Nav from './components/Nav.jsx'
 import ProjectList from './components/ProjectList.jsx'
 import Stack from './components/Stack.jsx'
 import Trades from './components/Trades.jsx'
+import { useInvitation } from './hooks/useInvitation.js'
 import { scrollBehavior } from './strings/motion.js'
 
 export default function App() {
@@ -16,6 +17,7 @@ export default function App() {
   const [opened, setOpened] = useState([])
   // Set when a project is opened from the name: the page then scrolls to it.
   const [target, setTarget] = useState(null)
+  const inviting = useInvitation('top')
 
   function toggleProject({ id }) {
     setOpened((ids) => (ids.includes(id) ? ids.filter((other) => other !== id) : [...ids, id]))
@@ -47,9 +49,9 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#projets">Aller au contenu</a>
-      <Nav />
+      <Nav inviting={inviting} />
       <main>
-        <Hero onOpen={openFromName} />
+        <Hero onOpen={openFromName} inviting={inviting} />
         <ProjectList filter={filter} onFilter={setFilter} opened={opened} onToggle={toggleProject} />
         <Trades onSelect={showTrade} />
         <Experience />
